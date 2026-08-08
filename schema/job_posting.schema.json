@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JobPosting",
+  "description": "Structured extraction target for an unstructured job posting.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "company",
+    "location",
+    "salary_min",
+    "salary_max",
+    "remote_type",
+    "employment_type",
+    "required_skills",
+    "years_experience"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Job title as stated, without seniority prefixes stripped."
+    },
+    "company": {
+      "type": ["string", "null"],
+      "maxLength": 120,
+      "description": "Hiring company name. null if the posting never names it."
+    },
+    "location": {
+      "type": ["string", "null"],
+      "maxLength": 120,
+      "description": "Primary work location as 'City, ST' or 'City, Country'. null if fully remote with no anchor city or if unstated."
+    },
+    "salary_min": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 10000000,
+      "description": "Lower bound of annual base salary in USD. Hourly rates are annualized at 2080 h/yr. null if unstated."
+    },
+    "salary_max": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 10000000,
+      "description": "Upper bound of annual base salary in USD. Equals salary_min when a single figure is given. null if unstated."
+    },
+    "remote_type": {
+      "type": ["string", "null"],
+      "enum": ["remote", "hybrid", "onsite", null],
+      "description": "Work arrangement. null if the posting gives no signal."
+    },
+    "employment_type": {
+      "type": ["string", "null"],
+      "enum": ["full_time", "part_time", "contract", "internship", "temporary", null],
+      "description": "Engagement type. null if unstated."
+    },
+    "required_skills": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "minLength": 1, "maxLength": 40 },
+      "description": "Canonical names of hard skills/technologies listed as required, in order of first mention. Empty array if none."
+    },
+    "years_experience": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 50,
+      "description": "Minimum years of experience required. For a range '3-5 years' use 3. null if unstated."
+    }
+  }
+}

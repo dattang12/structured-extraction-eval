@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Regenerate deterministically with:
+#   python src/generate_data.py --n 1500 --seed 42 --out data
+data/
+
+# Training artifacts and evaluation output
+runs/
+results/
+*.log
+
+# Personal notes 
+CONCEPTS.md
+FRAMEWORKS.md

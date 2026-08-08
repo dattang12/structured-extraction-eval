@@ -1,0 +1,13 @@
+# Verified on Python 3.13.2, Windows.
+# torch is intentionally unpinned: install the build that matches your hardware
+# first (https://pytorch.org/get-started/locally/). A CPU-only build works but
+# makes training take hours instead of minutes.
+torch>=2.4
+
+transformers>=5.0        # v5 API: Trainer(processing_class=...), eval_strategy=...
+peft>=0.13
+datasets>=3.0
+accelerate>=1.0
+
+jsonschema>=4.20         # schema validation in evaluation
+outlines>=1.3            # FSM-guided constrained decoding (v1.x API)
